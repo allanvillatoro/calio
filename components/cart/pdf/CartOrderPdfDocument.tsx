@@ -77,7 +77,7 @@ export function CartOrderPdfDocument({
             ))}
           </View>
           <Text style={styles.footerText}>
-            © 2026 CALIO Joyería. Todos los derechos reservados.
+            © 2027 CALIO Joyería. Todos los derechos reservados.
           </Text>
           <Text style={styles.footerText}>San Pedro Sula, Honduras</Text>
         </View>

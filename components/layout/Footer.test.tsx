@@ -20,7 +20,7 @@ describe('Footer', () => {
       SOCIAL_LINKS.facebook.href,
     );
     expect(
-      screen.getByText('© 2026 CALIO Joyería. Todos los derechos reservados.'),
+      screen.getByText('© 2027 CALIO Joyería. Todos los derechos reservados.'),
     ).toBeVisible();
     expect(screen.getByText('San Pedro Sula, Honduras')).toBeVisible();
   });
