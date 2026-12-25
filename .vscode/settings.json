@@ -1,6 +1,6 @@
 {
   "jest.enable": false,
-  "vitest.rootConfig": "vitest.config.ts",
+  "vitest.rootConfig": "vitest.config.mts",
   "vitest.watchOnStartup": false,
   "testing.automaticallyOpenTestResults": "openOnTestFailure",
   "modelContextProtocol": {

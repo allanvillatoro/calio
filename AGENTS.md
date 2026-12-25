@@ -65,7 +65,7 @@ This file is for coding-agent behavior. Use `README.md` for project overview, se
 
 - Vitest is the unit test runner.
 - Use `npm run test`, `npm run test:watch`, and `npm run test:coverage`.
-- Coverage thresholds are enforced in `vitest.config.ts`; keep new and changed code covered enough for `npm run test:coverage` to pass.
+- Coverage thresholds are enforced in `vitest.config.mts`; keep new and changed code covered enough for `npm run test:coverage` to pass.
 - Do not lower coverage thresholds to make a change pass unless the user explicitly asks for a threshold policy change.
 - Every new feature, behavior change, bug fix, or refactor should include corresponding unit tests in the same change.
 - When refactoring existing behavior, use TDD: write tests for current expected behavior first, refactor second, then verify tests still pass.
