@@ -13,7 +13,6 @@ import { EMPTY_PRODUCT } from '@/lib/constants/product';
 import { useAuthStore } from '@/lib/stores/auth.store';
 
 export default function CatalogContent() {
-  //const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -28,14 +27,6 @@ export default function CatalogContent() {
     printView,
     updateURL,
   } = useCatalogFilters(CATEGORIES);
-
-  /*const normalizedCategory =
-    selectedCategoriesParam
-      ?.split(',')
-      .map((category) => category.trim())
-      .filter(Boolean)
-      .sort()
-      .join(',') ?? null;*/
 
   const { isLoading, data: productsResponse } = useQuery({
     queryKey: [
@@ -110,18 +101,6 @@ export default function CatalogContent() {
         </>
       }
     >
-      {/*         {!printView && (
-          <FiltersSection
-            key={selectedCategoriesParam ?? 'all'}
-            categories={CATEGORIES}
-            selectedCategories={selectedCategories}
-            isAllSelected={isAllSelected}
-            isOpen={isFiltersOpen}
-            onToggleOpen={() => setIsFiltersOpen(!isFiltersOpen)}
-            onSelectionChange={onCategorySelectionChange}
-          />
-        )} */}
-
       <ProductsGrid
         products={productsResponse?.data ?? []}
         totalProducts={productsResponse?.paging.totalItems ?? 0}
