@@ -4,12 +4,17 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, '.'),
-      'server-only': path.resolve(__dirname, 'test/server-only.mock.ts'),
+      '@': import.meta.dirname,
+      'server-only': path.resolve(
+        import.meta.dirname,
+        'test/server-only.mock.ts',
+      ),
     },
   },
   test: {
     environment: 'jsdom',
+    // Let jsdom provide localStorage instead of Node's native Web Storage.
+    execArgv: ['--no-experimental-webstorage'],
     globals: true,
     passWithNoTests: true,
     setupFiles: ['./vitest.setup.ts'],
@@ -43,7 +48,7 @@ export default defineConfig({
         'node_modules/**',
         'next-env.d.ts',
         'test/**',
-        'vitest.config.ts',
+        'vitest.config.mts',
         'vitest.setup.ts',
       ],
     },
