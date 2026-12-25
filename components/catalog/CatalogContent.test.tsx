@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useQuery } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Product } from '@/lib/types';
-import { getProductsByQuery } from '@/lib/actions/get-products-by-query.action';
+import { productsApi } from '@/lib/api/products.api';
 import { useCatalogFilters } from '@/lib/hooks/useCatalogFilters';
 import { useAuthStore } from '@/lib/stores/auth.store';
 import CatalogContent from './CatalogContent';
@@ -11,8 +11,8 @@ vi.mock('@tanstack/react-query', () => ({
   useQuery: vi.fn(),
 }));
 
-vi.mock('@/lib/actions/get-products-by-query.action', () => ({
-  getProductsByQuery: vi.fn(),
+vi.mock('@/lib/api/products.api', () => ({
+  productsApi: vi.fn(),
 }));
 
 vi.mock('@/lib/hooks/useCatalogFilters', () => ({
@@ -196,7 +196,18 @@ describe('CatalogContent', () => {
     } as never);
   });
 
-  it('builds the products query from catalog filters and renders products', () => {
+  it('builds the products query from catalog filters and renders products', async () => {
+    const paging = {
+      totalItems: 41,
+      totalPages: 3,
+      currentPage: 3,
+      limit: 20,
+      hasNextPage: false,
+      hasPreviousPage: true,
+    };
+    vi.mocked(productsApi).mockResolvedValueOnce({
+      data: { data: [product], paging },
+    });
     mockCatalogFilters({
       selectedCategoriesParam: 'collares',
       query: 'Perla',
@@ -224,14 +235,18 @@ describe('CatalogContent', () => {
     );
 
     const queryFn = vi.mocked(useQuery).mock.calls[0][0].queryFn;
-    if (typeof queryFn === 'function') queryFn({} as never);
-    expect(getProductsByQuery).toHaveBeenCalledWith({
-      category: 'collares',
-      query: 'Perla',
-      instoresps: true,
-      instorepro: false,
-      page: 3,
+    if (typeof queryFn !== 'function') throw new Error('Missing catalog query');
+    const response = await queryFn({} as never);
+    expect(productsApi).toHaveBeenCalledWith('/', {
+      params: {
+        category: 'collares',
+        query: 'Perla',
+        instoresps: true,
+        instorepro: false,
+        page: 3,
+      },
     });
+    expect(response).toEqual({ data: [product], paging });
     expect(screen.getByText('COLLARES')).toBeVisible();
     expect(screen.getByText('Collar Perla')).toBeVisible();
   });

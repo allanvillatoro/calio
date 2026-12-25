@@ -16,12 +16,7 @@ interface UseCatalogFiltersReturn {
 }
 
 type CatalogFilterKey =
-  | 'categorias'
-  | 'pagina'
-  | 'tiendasps'
-  | 'tiendapro'
-  | 'modoprint'
-  | 'query';
+  'categorias' | 'pagina' | 'tiendasps' | 'tiendapro' | 'modoprint' | 'query';
 
 type CatalogFilterUpdates = Partial<
   Record<CatalogFilterKey, string | undefined>
